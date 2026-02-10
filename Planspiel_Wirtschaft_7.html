@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Planspiel Wirtschaft Klasse 7 – Mini-Unternehmen (Offline)</title>
+  <style>
+    :root{--bg:#0b0f14;--card:#121823;--muted:#98a2b3;--text:#e6eaf2;--accent:#7dd3fc;--good:#34d399;--bad:#fb7185;--warn:#fbbf24;}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,"Helvetica Neue",Arial,sans-serif;background:linear-gradient(180deg,#0b0f14 0%,#0b1220 100%);color:var(--text);}
+    .wrap{max-width:980px;margin:0 auto;padding:24px;}
+    h1{font-size:1.6rem;margin:0 0 8px}
+    h2{font-size:1.15rem;margin:18px 0 10px}
+    p{color:var(--muted);line-height:1.45;margin:8px 0}
+    .grid{display:grid;grid-template-columns:1fr;gap:16px}
+    @media(min-width:880px){.grid{grid-template-columns:1.1fr 0.9fr}}
+    .card{background:rgba(18,24,35,.9);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:16px;box-shadow:0 14px 40px rgba(0,0,0,.35);}
+    .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    label{display:block;margin:10px 0 6px;color:#cbd5e1}
+    select,input[type="number"]{width:100%;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#0b1220;color:var(--text);outline:none}
+    input[type="number"]{max-width:240px}
+    .check{display:flex;gap:10px;align-items:flex-start;margin:10px 0;padding:10px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:rgba(11,18,32,.55)}
+    .check input{margin-top:3px}
+    .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    button{cursor:pointer;border:0;border-radius:14px;padding:10px 14px;font-weight:650;background:rgba(125,211,252,.18);color:var(--text);border:1px solid rgba(125,211,252,.35)}
+    button:hover{filter:brightness(1.08)}
+    button.secondary{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+    button.danger{background:rgba(251,113,133,.14);border:1px solid rgba(251,113,133,.35)}
+    .pill{display:inline-flex;gap:8px;align-items:center;padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.05);color:#dbeafe;font-size:.9rem}
+    .stat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+    .box{background:rgba(11,18,32,.55);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:12px}
+    .box .k{color:var(--muted);font-size:.85rem}
+    .box .v{font-size:1.15rem;font-weight:700;margin-top:2px}
+    .good{color:var(--good)} .bad{color:var(--bad)} .warn{color:var(--warn)}
+    .divider{height:1px;background:rgba(255,255,255,.08);margin:14px 0}
+    .small{font-size:.9rem;color:var(--muted)}
+    .table{width:100%;border-collapse:separate;border-spacing:0 8px}
+    .table th{color:#cbd5e1;font-weight:650;text-align:left;font-size:.9rem}
+    .table td{background:rgba(11,18,32,.55);border:1px solid rgba(255,255,255,.08);padding:10px 10px;border-left:0;border-right:0}
+    .table td:first-child{border-left:1px solid rgba(255,255,255,.08);border-radius:12px 0 0 12px}
+    .table td:last-child{border-right:1px solid rgba(255,255,255,.08);border-radius:0 12px 12px 0}
+    .mono{font-variant-numeric:tabular-nums}
+    details{border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:10px 12px;background:rgba(11,18,32,.35)}
+    summary{cursor:pointer;color:#cbd5e1;font-weight:650}
+    .hint{background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.2);border-radius:14px;padding:10px 12px;color:#d1fae5}
+    .hide{display:none}
+    .printonly{display:none}
+    @media print{
+      body{background:#fff;color:#000}
+      .card{box-shadow:none;background:#fff;border:1px solid #bbb}
+      .wrap{max-width:100%;padding:0}
+      button,.small,details,.hint{display:none !important}
+      .printonly{display:block}
+      .box,.check,select,input{background:#fff !important;color:#000 !important;border:1px solid #bbb !important}
+      .table td{background:#fff !important}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="row" style="justify-content:space-between;align-items:flex-end">
+      <div>
+        <h1>Mini‑Planspiel: „Unser Schüler‑Unternehmen“ (Klasse 7)</h1>
+        <p>Offline im Browser (eine Datei). Gruppenarbeit: <b>4 SuS pro Gruppe</b>. Ziel: am Ende möglichst viel <b>Kassenbestand</b> (Cash) – aber fair und nachvollziehbar.</p>
+      </div>
+      <div class="row">
+        <span class="pill">⏱️ 30–45 Min Spiel</span>
+        <span class="pill">🧠 Wirtschaft: Gewinn, Kosten, Risiko</span>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- LEFT: Spiel -->
+      <div class="card">
+        <h2>1) Team‑Einstellungen</h2>
+        <div class="row">
+          <div style="flex:1;min-width:240px">
+            <label for="team">Teamname (optional)</label>
+            <input id="team" type="text" placeholder="z. B. Team Harz" style="width:100%;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#0b1220;color:var(--text)" />
+          </div>
+          <div style="flex:1;min-width:240px">
+            <label for="seed">Spielcode (für gleiche Ergebnisse)</label>
+            <input id="seed" type="text" placeholder="z. B. 7A-1" style="width:100%;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#0b1220;color:var(--text)" />
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <h2>2) Runde <span id="roundLabel" class="mono">1</span> von 3</h2>
+        <p class="small">Ihr startet mit <b>100 €</b>. In jeder Runde wählt ihr Produkt, Preis, Einkauf & Extras. Dann kommt ein Ereignis (Zufall) und ihr seht das Ergebnis.</p>
+
+        <label for="product">Produkt</label>
+        <select id="product">
+          <option value="broetchen">Belegte Brötchen</option>
+          <option value="kekse">Kekse (verpackt)</option>
+          <option value="getraenke">Getränke (0,5l)</option>
+        </select>
+
+        <div class="row" style="gap:16px;margin-top:10px">
+          <div style="flex:1;min-width:260px">
+            <label for="price">Preisstrategie</label>
+            <select id="price">
+              <option value="low">Niedrig (mehr Verkäufe, weniger Gewinn pro Stück)</option>
+              <option value="mid" selected>Mittel (ausgeglichen)</option>
+              <option value="high">Hoch (weniger Verkäufe, mehr Gewinn pro Stück)</option>
+            </select>
+          </div>
+          <div style="flex:1;min-width:260px">
+            <label for="qty">Einkaufsmenge (Stück)</label>
+            <input id="qty" type="number" min="10" max="120" step="5" value="50" />
+            <div class="small">Nicht verkauft = bleibt übrig (und war trotzdem teuer).</div>
+          </div>
+        </div>
+
+        <h2>3) Extras (frei wählbar)</h2>
+        <div class="check">
+          <input id="better" type="checkbox" />
+          <div>
+            <div><b>Bessere Qualität</b> (bessere Zutaten / Marke)</div>
+            <div class="small">Kosten ↑, Nachfrage ↑</div>
+          </div>
+        </div>
+        <div class="check">
+          <input id="ads" type="checkbox" />
+          <div>
+            <div><b>Werbung</b> (Plakat / Durchsage / Insta‑Mockup)</div>
+            <div class="small">Fixkosten ↑, Nachfrage ↑</div>
+          </div>
+        </div>
+        <div class="check">
+          <input id="discount" type="checkbox" />
+          <div>
+            <div><b>Rabattaktion</b> („2 für 1“ / Stempelkarte)</div>
+            <div class="small">Preis ↓, Nachfrage ↑ (aber Gewinn pro Stück ↓)</div>
+          </div>
+        </div>
+
+        <div class="btns">
+          <button id="playBtn" onclick="evaluateRound()">Runde auswerten</button>
+          <button class="secondary" id="nextBtn" onclick="nextRound()" disabled>Nächste Runde</button>
+          <button class="secondary" id="printBtn" onclick="window.print()">Ergebnis drucken</button>
+          <button class="danger" id="resetBtn" onclick="resetGame()">Neu starten</button>
+        </div>
+        <div id="debugBox" class="small" style="margin-top:10px;color:#cbd5e1;"></div>
+
+        <div class="divider"></div>
+
+        <div id="eventBox" class="hint hide"></div>
+
+        <h2>Ergebnis dieser Runde</h2>
+        <div class="stat">
+          <div class="box">
+            <div class="k">Verkaufte Stück</div>
+            <div id="sold" class="v mono">–</div>
+          </div>
+          <div class="box">
+            <div class="k">Preis pro Stück</div>
+            <div id="unitPrice" class="v mono">–</div>
+          </div>
+          <div class="box">
+            <div class="k">Einnahmen</div>
+            <div id="rev" class="v mono">–</div>
+          </div>
+          <div class="box">
+            <div class="k">Kosten</div>
+            <div id="cost" class="v mono">–</div>
+          </div>
+        </div>
+
+        <div class="stat">
+          <div class="box">
+            <div class="k">Gewinn / Verlust</div>
+            <div id="profit" class="v mono">–</div>
+          </div>
+          <div class="box">
+            <div class="k">Kassenbestand (Cash)</div>
+            <div id="cash" class="v mono">100,00 €</div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <h2>Verlauf (3 Runden)</h2>
+        <table class="table" aria-label="Verlauf">
+          <thead>
+            <tr>
+              <th>Runde</th>
+              <th>Produkt</th>
+              <th>Strategie</th>
+              <th>Gewinn/Verlust</th>
+              <th>Cash</th>
+            </tr>
+          </thead>
+          <tbody id="history"></tbody>
+        </table>
+
+        <div class="printonly">
+          <h2>Notizen der Gruppe</h2>
+          <p>Was war eure beste Entscheidung? _________________________________</p>
+          <p>Was würdet ihr nächstes Mal ändern? ______________________________</p>
+        </div>
+      </div>
+
+      <!-- RIGHT: Hinweise für Schüler -->
+      <div class="card">
+        <h2>Spielhinweise für eure Gruppe (4 SuS)</h2>
+        <div class="box">
+          <div class="k">Rollen (jede Runde wechseln)</div>
+          <div class="v" style="font-size:1rem;font-weight:650">
+            1) Chef/in (entscheidet am Ende) · 2) Rechner/in (überschlägt) · 3) Kritiker/in (sucht Risiken) · 4) Sprecher/in (erklärt später)
+          </div>
+          <p class="small"><b>Regel:</b> Keine Entscheidung ohne <b>kurze Begründung</b> („Wir glauben, dass…“).</p>
+        </div>
+
+        <h2>So spielt ihr (3 Runden)</h2>
+        <ol class="small">
+          <li>Wählt <b>Produkt</b>, <b>Preisstrategie</b> und <b>Einkaufsmenge</b>.</li>
+          <li>Entscheidet euch für <b>Extras</b> (Qualität / Werbung / Rabatt).</li>
+          <li>Klickt auf <b>„Runde auswerten“</b> und lest das Ereignis + Ergebnis.</li>
+          <li>Diskutiert: Was war gut? Was war riskant?</li>
+          <li>Klickt auf <b>„Nächste Runde“</b> und wiederholt bis Runde 3.</li>
+        </ol>
+
+        <h2>Tipps</h2>
+        <ul class="small">
+          <li><b>Zu viel einkaufen</b> ist riskant: Übrig bleibt Ware (kostet trotzdem Geld).</li>
+          <li><b>Werbung</b> kostet fix – sie lohnt sich nur, wenn ihr dadurch deutlich mehr verkauft.</li>
+          <li><b>Hoher Preis</b> bringt mehr pro Stück, kann aber Verkäufe kosten.</li>
+          <li>Ein <b>Spielcode</b> kann helfen, wenn die Klasse vergleichbare Ereignisse will.</li>
+        </ul>
+
+        <div class="divider"></div>
+        <p class="small"><b>Ziel:</b> Am Ende möglichst viel <b>Kassenbestand (Cash)</b> – und ihr könnt erklären, warum.</p>
+      </div>
+</div>
+    </div>
+  </div>
+
+
+<script>
+/* ========= Deterministischer Zufall (Seed) ========= */
+function hashString(str){
+  let h = 2166136261;
+  for (let i=0;i<str.length;i++){
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+function mulberry32(a){
+  return function(){
+    let t = a += 0x6D2B79F5;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+}
+
+/* ========= Spiel-Daten ========= */
+const PRODUCTS = {
+  broetchen: { name: "Belegte Brötchen", baseDemand: 55, unitCost: 0.90, basePrice: 1.80 },
+  kekse:     { name: "Kekse (verpackt)", baseDemand: 70, unitCost: 0.55, basePrice: 1.20 },
+  getraenke: { name: "Getränke (0,5l)",  baseDemand: 80, unitCost: 0.60, basePrice: 1.50 }
+};
+
+const PRICE_STRATEGY = {
+  low:  {label:"Niedrig", priceMult: 0.85, demandMult: 1.18},
+  mid:  {label:"Mittel",  priceMult: 1.00, demandMult: 1.00},
+  high: {label:"Hoch",    priceMult: 1.18, demandMult: 0.84}
+};
+
+const EXTRAS = {
+  better:   {label:"Bessere Qualität", unitCostAdd: 0.15, demandMult: 1.12, fixedCost: 0},
+  ads:      {label:"Werbung",          unitCostAdd: 0.00, demandMult: 1.10, fixedCost: 8},
+  discount: {label:"Rabattaktion",     unitCostAdd: 0.00, demandMult: 1.10, fixedCost: 0, priceMult: 0.90}
+};
+
+const EVENTS = [
+  {name:"Sonniger Tag ☀️", text:"Viele sind draußen unterwegs – mehr Laufkundschaft.", demandMult: 1.18},
+  {name:"Regen 🌧️", text:"Weniger Leute bleiben länger im Gebäude – weniger Spontankäufe.", demandMult: 0.85},
+  {name:"Schulveranstaltung 🎭", text:"Viele Besucher/innen im Haus – starke Nachfrage.", demandMult: 1.25},
+  {name:"Konkurrenz taucht auf 🏪", text:"Ein anderer Stand verkauft Ähnliches – Nachfrage sinkt.", demandMult: 0.82},
+  {name:"Gute Mundpropaganda 💬", text:"Andere erzählen weiter – leichter Nachfrage‑Boost.", demandMult: 1.10},
+  {name:"Lieferproblem 🚚", text:"Ein Teil der Ware kommt verspätet – weniger Verkäufe möglich.", demandMult: 0.90, capSellMult: 0.80}
+];
+
+/* ========= State ========= */
+let state = { round: 1, cash: 100.00, history: [], hasPlayedThisRound: false };
+
+/* ========= Helpers ========= */
+function formatEUR(n){return (n).toLocaleString("de-DE",{minimumFractionDigits:2, maximumFractionDigits:2})+" €";}
+function clamp(n,min,max){return Math.max(min, Math.min(max,n));}
+function setText(id, value){document.getElementById(id).textContent=value;}
+function show(id){document.getElementById(id).classList.remove("hide");}
+function hide(id){document.getElementById(id).classList.add("hide");}
+
+/* ========= Status / Fehleranzeige ========= */
+function dbg(msg){ const el = document.getElementById('debugBox'); if(el) el.textContent = msg; }
+window.addEventListener('error', (e)=>{ dbg('Fehler im Skript: ' + (e.message||'unbekannt') + ' (Zeile ' + (e.lineno||'?') + ')'); });
+
+
+/* ========= Render ========= */
+function renderHistory(){
+  const tbody = document.getElementById("history");
+  tbody.innerHTML = "";
+  for (const h of state.history){
+    const tr = document.createElement("tr");
+    const profitClass = (h.profit > 0.01) ? "good" : (h.profit < -0.01) ? "bad" : "warn";
+    tr.innerHTML = `
+      <td class="mono">${h.round}</td>
+      <td>${h.product}</td>
+      <td>${h.strategy}</td>
+      <td class="mono ${profitClass}">${formatEUR(h.profit)}</td>
+      <td class="mono"><b>${formatEUR(h.cash)}</b></td>
+    `;
+    tbody.appendChild(tr);
+  }
+}
+
+function renderRoundResult(r){
+  const eb = document.getElementById("eventBox");
+  eb.innerHTML = `<b>Ereignis:</b> ${r.event.name}<br><span class="small">${r.event.text}</span>`;
+  show("eventBox");
+
+  setText("sold", String(r.sold) + " / " + String(r.qty));
+  setText("unitPrice", formatEUR(r.unitPrice));
+  setText("rev", formatEUR(r.revenue));
+  setText("cost", formatEUR(r.totalCost));
+
+  const profEl = document.getElementById("profit");
+  profEl.textContent = formatEUR(r.profit);
+  profEl.classList.remove("good","bad","warn");
+  if (r.profit > 0.01) profEl.classList.add("good");
+  else if (r.profit < -0.01) profEl.classList.add("bad");
+  else profEl.classList.add("warn");
+
+  setText("cash", formatEUR(r.cashAfter));
+
+  let expl = [];
+  if (r.sold === r.qty) expl.push("Alles verkauft – gute Nachfrage.");
+  else if (r.sold < r.qty * 0.6) expl.push("Viel übrig geblieben – Einkauf war zu hoch oder Nachfrage zu niedrig.");
+  else expl.push("Teil verkauft – okay, aber es blieb Ware übrig.");
+
+  if (r.fixedCost > 0) expl.push("Fixkosten (z. B. Werbung) mussten sich erst lohnen.");
+  if (r.writeOff > 0.01) expl.push("Übrig gebliebene Ware verursacht Zusatzkosten (Abschreibung).");
+  if (r.creditPenalty > 0.01) expl.push("Achtung: Ihr wärt pleite gewesen – Kreditgebühr wurde abgezogen.");
+
+  if (r.extras.length){
+    expl.push("Extras gewählt: " + r.extras.join(", ") + ".");
+  } else {
+    expl.push("Keine Extras gewählt (sicher, aber evtl. weniger Nachfrage).");
+  }
+
+  eb.innerHTML += `<div class="divider"></div><b>Kurz erklärt:</b><br><span class="small">${expl.join(" ")}</span>`;
+}
+
+/* ========= Core calculation ========= */
+function evaluateRound(){
+  dbg("Werte Runde " + state.round + " aus …");
+  if (state.hasPlayedThisRound) return;
+
+  const team = document.getElementById("team").value.trim();
+  const seedInput = document.getElementById("seed").value.trim();
+  const seedBase = (seedInput || "STANDARD") + "|" + state.round + "|" + (team || "TEAM");
+  const rng = mulberry32(hashString(seedBase));
+
+  const productKey = document.getElementById("product").value;
+  const priceKey = document.getElementById("price").value;
+  const qty = parseInt(document.getElementById("qty").value || "0", 10);
+
+  if (!Number.isFinite(qty) || qty < 10){
+    alert("Bitte eine Einkaufsmenge von mindestens 10 Stück wählen.");
+    return;
+  }
+
+  const p = PRODUCTS[productKey];
+  const strat = PRICE_STRATEGY[priceKey];
+
+  const chosen = {
+    better: document.getElementById("better").checked,
+    ads: document.getElementById("ads").checked,
+    discount: document.getElementById("discount").checked
+  };
+
+  const evIndex = Math.floor(rng() * EVENTS.length);
+  const ev = EVENTS[evIndex];
+
+  let unitCost = p.unitCost;
+  let unitPrice = p.basePrice * strat.priceMult;
+
+  let demandMult = strat.demandMult;
+  let fixedCost = 0;
+  let extrasList = [];
+
+  for (const k of Object.keys(chosen)){
+    if (chosen[k]){
+      const ex = EXTRAS[k];
+      unitCost += ex.unitCostAdd || 0;
+      demandMult *= ex.demandMult || 1.0;
+      fixedCost += ex.fixedCost || 0;
+      unitPrice *= ex.priceMult || 1.0;
+      extrasList.push(ex.label);
+    }
+  }
+
+  let demand = p.baseDemand * demandMult * ev.demandMult;
+  demand *= (0.90 + rng()*0.20); // ±10%
+
+  const capSellMult = ev.capSellMult || 1.0;
+  const maxSell = Math.floor(qty * capSellMult);
+  const sold = Math.floor(clamp(demand, 0, maxSell));
+
+  const revenue = sold * unitPrice;
+  const variableCost = qty * unitCost;
+  const leftover = qty - sold;
+  const writeOff = leftover * unitCost * 0.15;
+  const totalCost = variableCost + fixedCost + writeOff;
+  const profit = revenue - totalCost;
+
+  const cashBefore = state.cash;
+  let cashAfter = cashBefore + profit;
+  let creditPenalty = 0;
+
+  if (cashAfter < 0){
+    const missing = Math.abs(cashAfter);
+    creditPenalty = missing * 0.10;
+    cashAfter = 0;
+  }
+  cashAfter = Math.round(cashAfter*100)/100;
+
+  const result = {
+    round: state.round,
+    product: p.name,
+    strategy: strat.label,
+    qty, sold,
+    unitPrice: Math.round(unitPrice*100)/100,
+    unitCost: Math.round(unitCost*100)/100,
+    revenue: Math.round(revenue*100)/100,
+    fixedCost: Math.round(fixedCost*100)/100,
+    variableCost: Math.round(variableCost*100)/100,
+    writeOff: Math.round(writeOff*100)/100,
+    totalCost: Math.round(totalCost*100)/100,
+    profit: Math.round(profit*100)/100,
+    cashBefore: Math.round(cashBefore*100)/100,
+    cashAfter,
+    creditPenalty: Math.round(creditPenalty*100)/100,
+    event: ev,
+    extras: extrasList
+  };
+
+  state.cash = cashAfter;
+  state.history.push({round: result.round, product: result.product, strategy: result.strategy, profit: result.profit, cash: result.cashAfter});
+  state.hasPlayedThisRound = true;
+
+  renderRoundResult(result);
+  renderHistory();
+  dbg("Fertig. Ergebnis ist sichtbar.");
+
+  // UI states
+  document.getElementById("playBtn").disabled = true;
+  document.getElementById("nextBtn").disabled = (state.round >= 3);
+}
+
+function nextRound(){
+  if (!state.hasPlayedThisRound) return;
+  if (state.round >= 3) return;
+
+  state.round += 1;
+  state.hasPlayedThisRound = false;
+
+  setText("roundLabel", String(state.round));
+
+  // reset choices (keep product as is)
+  document.getElementById("better").checked = false;
+  document.getElementById("ads").checked = false;
+  document.getElementById("discount").checked = false;
+  document.getElementById("qty").value = 50;
+  document.getElementById("price").value = "mid";
+
+  hide("eventBox");
+  setText("sold","–");
+  setText("unitPrice","–");
+  setText("rev","–");
+  setText("cost","–");
+  const profEl = document.getElementById("profit");
+  profEl.textContent = "–";
+  profEl.classList.remove("good","bad","warn");
+
+  document.getElementById("playBtn").disabled = false;
+  document.getElementById("nextBtn").disabled = true;
+}
+
+function resetGame(){
+  dbg("Neu gestartet.");
+  state = { round: 1, cash: 100.00, history: [], hasPlayedThisRound: false };
+  setText("roundLabel","1");
+  setText("cash", formatEUR(100.00));
+
+  document.getElementById("playBtn").disabled = false;
+  document.getElementById("nextBtn").disabled = true;
+
+  hide("eventBox");
+  setText("sold","–");
+  setText("unitPrice","–");
+  setText("rev","–");
+  setText("cost","–");
+  const profEl = document.getElementById("profit");
+  profEl.textContent = "–";
+  profEl.classList.remove("good","bad","warn");
+
+  document.getElementById("history").innerHTML = "";
+}
+
+/* ========= Wire up ========= */
+window.addEventListener("DOMContentLoaded", ()=>{
+  dbg("Bereit. Wählt eure Einstellungen und klickt auf „Runde auswerten“.");
+  document.getElementById("playBtn").addEventListener("click", evaluateRound);
+  document.getElementById("nextBtn").addEventListener("click", nextRound);
+  document.getElementById("resetBtn").addEventListener("click", resetGame);
+  document.getElementById("printBtn").addEventListener("click", ()=>window.print());
+});
+</script>
+
+</body>
+</html>
